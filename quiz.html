@@ -278,7 +278,7 @@ addEventListener('keydown', e => {
 
 // ---- Chorus: 15 seconds in the YouTube player, only after the answer ----
 let player, ready = false, phase = 'idle', corrected = false, wanted = false, loadedAt = 0;
-const TAP = 'Нажмите на видео, чтобы включить припев.'; // phones can block the automatic start
+const TAP = 'YouTube может сначала показать рекламу. Если видео стоит, нажмите на него.'; // an ad, or a phone that blocks the automatic start
 const startOf = s => Math.max(0, s.start + (store.get('pripevy-shifts', {})[s.id] || 0));
 const fill = p => $('fill').style.transform = 'translateX(' + (Math.min(1, Math.max(0, p)) - 1) * 100 + '%)';
 function playChorus(){

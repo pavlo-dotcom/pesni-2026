@@ -32,7 +32,8 @@ main{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp
 .flake{font:400 40px/1 "Zapf Dingbats","Segoe UI Symbol",sans-serif;color:#2c6f96}
 .playing .flake{animation:spin 5s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.time{display:flex;justify-content:space-between;margin-top:5px;font-size:15px;font-variant-numeric:tabular-nums;color:var(--soft)}
+.time{display:flex;justify-content:space-between;gap:14px;margin-top:5px;font-size:15px;font-variant-numeric:tabular-nums;color:var(--soft)}
+.time span:first-child{flex:none}
 .tune{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:15px}
 .tune span{margin-right:auto}
 .tune button{min-height:44px;min-width:58px;padding:0 14px;border:1.5px solid #12303f73;border-radius:999px;background:transparent}
@@ -186,7 +187,7 @@ function tick(){
   if (!ready || (phase !== 'load' && phase !== 'play')) return;
   const t = player.getCurrentTime() || 0, st = player.getPlayerState(), a = startOf(song());
   if (phase === 'load') {
-    if (st !== 1) { if (st !== 3 && performance.now() - loadedAt > 4000) $('status').textContent = 'Нажмите на видео'; return } // phones can block the automatic start
+    if (st !== 1) { if (st !== 3 && performance.now() - loadedAt > 4000) $('status').textContent = 'Может идти реклама. Если видео стоит, нажмите на него.'; return } // an ad, or a phone that blocks the automatic start
     // YouTube starts at the nearest keyframe, so go to the exact second one time
     if (!corrected && Math.abs(t - a) > .35) { corrected = true; player.seekTo(a, true); return }
     if (t < a - 1 || t > a + 3) return;
