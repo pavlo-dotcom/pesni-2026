@@ -105,7 +105,8 @@ li.on .n{background:#fff;color:var(--red)}
 </main>
 <script src="songs.js?v=3"></script>
 <script src="songs2.js?v=1"></script>
-<script src="xmas.js?v=3"></script>
+<script src="songs3.js?v=1"></script>
+<script src="xmas.js?v=4"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -113,21 +114,21 @@ const store = {
   get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } },
   set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)) } catch {} },
 };
-const shifts = store.get('pripevy-shifts', {});   // video id -> seconds the user added
+const shifts = store.get('pripevy-shifts', {});   // song key -> seconds the user added
 let order = SONGS.map((_, i) => i);
 let shuffled = false, loadedAt = 0, pos = 0, phase = 'idle', corrected = false, guess = store.get('pripevy-guess', false), chain = false, ready = false, player, nextTimer;
 const heard = new Set(), open = new Set();
 
 const song = () => SONGS[order[pos]];
-const startOf = s => Math.max(0, s.start + (shifts[s.id] || 0));
+const startOf = s => Math.max(0, s.start + (shifts[s.key] || 0));
 const clock = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
-const hidden = s => guess && !open.has(s.id);
+const hidden = s => guess && !open.has(s.key);
 
 const heading = text => { const li = document.createElement('li'); li.className = 'head'; li.textContent = text; return li };
 function drawList(){
   const items = order.map((k, i) => {
     const s = SONGS[k], li = document.createElement('li'), b = document.createElement('button');
-    li.className = (i === pos ? 'on ' : '') + (heard.has(s.id) ? 'done' : '');
+    li.className = (i === pos ? 'on ' : '') + (heard.has(s.key) ? 'done' : '');
     if (i === pos) b.setAttribute('aria-current', 'true');
     const add = (cls, text, to = b) => { const e = document.createElement('span'); e.className = cls; e.textContent = text; e.style.display = 'block'; to.append(e); return e };
     add('n', i + 1);
@@ -139,9 +140,9 @@ function drawList(){
     li.append(b);
     return li;
   });
-  if (!shuffled) { items.splice(SONGS.findIndex(s => s.sec), 0, heading('Песни квиза «2 секунды»')); items.splice(SONGS.findIndex(s => s.extra), 0, heading('Новые песни')); items.unshift(heading('Первые 20 песен')) }
+  if (!shuffled) { items.splice(SONGS.findIndex(s => s.hard), 0, heading('100 фрагментов без названия')); items.splice(SONGS.findIndex(s => s.sec), 0, heading('Песни первого квиза на 2 секунды')); items.splice(SONGS.findIndex(s => s.extra), 0, heading('Новые песни')); items.unshift(heading('Первые 20 песен')) }
   $('list').replaceChildren(...items);
-  XMAS.garland($('garland'), order.map((k, i) => i === pos ? 'now' : heard.has(SONGS[k].id) ? 'past' : ''));
+  XMAS.garland($('garland'), order.map((k, i) => i === pos ? 'now' : heard.has(SONGS[k].key) ? 'past' : ''));
 }
 function draw(){
   const s = song(), h = hidden(s);
@@ -149,7 +150,7 @@ function draw(){
   $('title').textContent = h ? 'Что это за песня?' : s.title;
   $('artist').textContent = h ? 'Видео может показать название. Поверните экран к себе.' : s.artist;
   $('start').textContent = clock(startOf(s));
-  $('reset').hidden = !shifts[s.id];
+  $('reset').hidden = !shifts[s.key];
   $('reveal').hidden = !h;
   $('guess').setAttribute('aria-pressed', guess);
   $('chain').setAttribute('aria-pressed', chain);
@@ -201,7 +202,7 @@ function tick(){
   if (st === 1 && left < 1.2) player.setVolume(Math.round(100 * Math.max(.05, left / 1.2)));
   if (p >= 1) {
     player.pauseVideo(); player.setVolume(100);
-    heard.add(song().id);
+    heard.add(song().key);
     setPhase('done');
     if (chain) {
       if (pos < order.length - 1) nextTimer = setTimeout(() => play(pos + 1), guess ? 6000 : 1200);
@@ -213,8 +214,8 @@ setInterval(tick, 80);
 
 function shift(d){
   const s = song();
-  if (d === 0) delete shifts[s.id];
-  else shifts[s.id] = Math.max(-s.start, (shifts[s.id] || 0) + d);
+  if (d === 0) delete shifts[s.key];
+  else shifts[s.key] = Math.max(-s.start, (shifts[s.key] || 0) + d);
   store.set('pripevy-shifts', shifts);
   play();
 }
@@ -224,7 +225,7 @@ $('next').onclick = () => select(pos + 1);
 $('minus').onclick = () => shift(-1);
 $('plus').onclick = () => shift(1);
 $('reset').onclick = () => shift(0);
-$('reveal').onclick = () => { open.add(song().id); draw() };
+$('reveal').onclick = () => { open.add(song().key); draw() };
 $('chain').onclick = () => { chain = !chain; clearTimeout(nextTimer); if (chain && phase !== 'play' && phase !== 'load') play(phase === 'done' ? pos + 1 : pos); else draw() };
 $('guess').onclick = () => { guess = !guess; open.clear(); store.set('pripevy-guess', guess); draw() };
 $('shuffle').onclick = () => {

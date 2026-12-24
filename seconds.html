@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Песня за 2 секунды. Рождество 2026</title>
+<title>Сложный квиз. Рождество 2026</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Вы слышите 2 секунды припева и называете песню.">
-<meta property="og:title" content="Песня за 2 секунды. Рождество 2026">
-<meta property="og:description" content="Вы слышите 2 секунды припева и называете песню.">
+<meta name="description" content="100 песен по 2 секундам, песни по одному пикселю и фильмы по одной ноте.">
+<meta property="og:title" content="Сложный квиз. Рождество 2026">
+<meta property="og:description" content="100 песен по 2 секундам, песни по одному пикселю и фильмы по одной ноте.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,6 +27,13 @@ main{flex:1;display:flex;flex-direction:column;width:min(1400px,100% - 40px);mar
 .sets button{min-height:46px;padding:0 22px;border:0;border-radius:999px;background:transparent;font-weight:600;transition:background .2s,color .2s}
 .sets [aria-pressed=true]{background:var(--snow);color:var(--ink)}
 .home{--max:21vh;--drop:7}
+
+/* Artyom: the video picture as 1 pixel, then 8, then 144 */
+.pixel{--h:44vh;width:fit-content;max-width:100%;margin:clamp(4px,1.6vh,18px) auto 0;color:var(--ink);text-align:center;padding:14px 14px 0;border-radius:var(--r);background:var(--snow);box-shadow:0 20px 44px #06121c73}
+.easy .pixel{--h:29vh}
+.pixel canvas{display:block;width:calc(var(--h)*16/9);max-width:100%;aspect-ratio:16/9;border-radius:8px;image-rendering:pixelated;background:var(--night)}
+.pixel p{display:flex;text-align:left;justify-content:space-between;gap:18px;align-items:center;margin:0;padding:9px 6px 11px}
+.pixel b{font:400 clamp(21px,2vw,28px)/1.15 var(--script);color:var(--red)}
 
 /* One bauble swings while the sound plays */
 #game{position:relative;display:flow-root}
@@ -97,6 +104,7 @@ main{flex:1;display:flex;flex-direction:column;width:min(1400px,100% - 40px);mar
   .sets button{min-height:58px;padding:0 30px}
 }
 @media(max-height:720px) and (min-width:761px){ /* low laptop window */
+  .pixel{--h:40vh}.easy .pixel{--h:26vh}
   .home{--max:18vh;--drop:4}.intro{margin-top:0}.intro h2{font-size:clamp(38px,10vh,68px)}.intro p{margin-top:8px;padding:5px 20px;border-radius:999px;background:var(--plate);font-size:17px}.sets{margin-top:10px}
   .open .card{width:min(1080px,100%)}.screen{max-height:44vh}.easy .screen{max-height:28vh}.round:not(.easy){--max:24vh;--drop:4}.easy{--max:17vh;--drop:3}.easy .song h2{font-size:34px}.easy .stamp{display:none}.clock{min-height:62px}.actions{margin-top:14px}.actions .btn,.actions .main{min-height:54px}.answers button{min-height:48px}
   .open.easy .answers{grid-template-columns:repeat(4,minmax(0,1fr));width:min(1200px,100%)}.open.easy .answers button{padding:6px 18px;font-size:16px}
@@ -112,15 +120,15 @@ main{flex:1;display:flex;flex-direction:column;width:min(1400px,100% - 40px);mar
   .clock{grid-template-columns:auto minmax(0,1fr) auto;gap:14px;padding:10px 16px}
   .round:not(.easy){--max:23vh;--drop:4}.easy{--max:14vh;--drop:3}
 }
-@media(max-width:520px){.answers{grid-template-columns:minmax(0,1fr);gap:9px}.answers button{min-height:50px;font-size:17px}.sets button{padding:0 16px}}
+@media(max-width:520px){.answers{grid-template-columns:minmax(0,1fr);gap:9px}.answers button{min-height:50px;font-size:17px}.home{--cap:54px;--drop:2}.home .baubles{min-height:0}.intro{margin-top:14px}.intro h2{font-size:36px}.sets{display:grid;width:100%;margin-top:12px;border-radius:var(--r)}.sets button{min-height:40px;padding:0 16px}.home .actions{margin-top:14px}}
 </style>
 </head>
 <body>
 <header>
-  <h1>Угадай песню за 2 секунды</h1>
+  <h1 id="head"></h1>
   <nav>
     <button id="mode" aria-pressed="false">Варианты ответа</button>
-    <button id="again">Начать заново</button>
+    <button id="home">Категории</button>
     <a href="quiz.html">Квиз по эмодзи</a>
     <a href="index.html">Все припевы</a>
   </nav>
@@ -130,15 +138,16 @@ main{flex:1;display:flex;flex-direction:column;width:min(1400px,100% - 40px);mar
   <section id="game">
     <div class="baubles" id="balls"></div>
     <div class="intro" id="intro">
-      <h2>Две секунды. Какая песня?</h2>
+      <h2 id="ask"></h2>
       <p id="rules"></p>
-      <div class="sets" role="group" aria-label="Сколько песен"><button id="setNew"></button><button id="setAll"></button></div>
+      <div class="sets" id="sets" role="group" aria-label="Категория"></div>
     </div>
     <div class="clock" id="clock">
       <div class="count"><span class="pos"></span><em class="score"></em></div>
       <div class="cane"><i id="bar"></i></div>
       <b id="state" role="status"></b>
     </div>
+    <div class="pixel" id="pixel"><canvas id="picture" role="img" aria-label="Картинка видео из больших пикселей"></canvas><p><span class="count"><span class="pos"></span><em class="score"></em></span><b id="size"></b></p></div>
     <p class="tip" id="tip"></p>
     <div class="card" id="card">
       <div class="video"><div class="screen"><div id="player"></div></div><div class="cane"><i id="fill"></i></div><p class="note" id="note"></p></div>
@@ -151,10 +160,11 @@ main{flex:1;display:flex;flex-direction:column;width:min(1400px,100% - 40px);mar
     <div class="actions">
       <button id="start" class="btn main">Начать</button>
       <button id="listen" class="btn"></button>
-      <button id="show" class="btn main">Показать песню</button>
+      <button id="show" class="btn main"></button>
       <button id="next" class="btn main">Дальше</button>
-      <button id="replay" class="btn">Припев ещё раз</button>
-      <button id="hint" class="btn">Дать 4 секунды</button>
+      <button id="replay" class="btn"></button>
+      <button id="hint" class="btn"></button>
+      <button id="again" class="btn">Начать заново</button>
     </div>
   </section>
   <section id="end" class="end" hidden>
@@ -165,7 +175,9 @@ main{flex:1;display:flex;flex-direction:column;width:min(1400px,100% - 40px);mar
 </main>
 <script src="songs.js?v=3"></script>
 <script src="songs2.js?v=1"></script>
-<script src="xmas.js?v=3"></script>
+<script src="songs3.js?v=1"></script>
+<script src="rounds.js?v=1"></script>
+<script src="xmas.js?v=4"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -174,102 +186,151 @@ const store = {
   set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)) } catch {} },
 };
 const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a };
-const byId = id => SONGS.find(s => s.id === id);
 const plural = (n, a, b, c) => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 11 || n % 100 > 14) ? b : c);
-const songsWord = n => plural(n, 'песня', 'песни', 'песен');
+const seconds = n => plural(n, 'секунду', 'секунды', 'секунд'), pixels = n => plural(n, 'пиксель', 'пикселя', 'пикселей');
+const songs = n => plural(n, 'песня', 'песни', 'песен'), films = n => plural(n, 'фильм', 'фильма', 'фильмов');
+
+// ---- Categories ----
+// steps: the first sound or picture, then the hints. Show mode (default) has no points.
+// Answer choices mode: one point for each step that is not used.
+const SETS = {
+  all: {list: SONGS.filter(s => s.hard), steps: [2, 4], unit: seconds, count: songs, one: 'Песня', name: '100 песен для всех', head: 'Угадай песню за 2 секунды',
+    ask: 'Две секунды. Какая песня?', rules: n => songs(n) + '. Название в отрывке не поют.', balls: ['2', 'с', 'е', 'к'], question: 'Какая песня?', show: 'Показать песню', again: 'Музыка ещё раз'},
+  artem: {list: PIXELS, steps: [1, 8, 144], unit: pixels, count: songs, one: 'Песня', name: 'Артём: 1 пиксель', head: 'Артём угадывает по пикселю',
+    ask: 'Один пиксель. Какая песня?', rules: n => songs(n) + '. Вся картинка видео сжата в один пиксель.', balls: ['1', 'п', 'и', 'к', 'с'], question: 'Какая песня?', show: 'Показать песню', again: 'Припев ещё раз', picture: true},
+  danya: {list: FILMS, steps: [1, 2, 5], unit: seconds, count: films, one: 'Фильм', name: 'Даня: кино', head: 'Даня угадывает кино',
+    ask: 'Половинная нота. Какой фильм?', rules: n => films(n) + '. Звучит первая секунда саундтрека, даже если там тишина.', balls: ['к', 'и', 'н', 'о'], question: 'Какой фильм?', show: 'Показать фильм', again: 'Музыка ещё раз'},
+};
 
 // ---- Game ----
-// 2 seconds of the chorus, then the answer. Show mode (default): no points.
-// Answer choices mode: 2 points for an answer, 1 point after the 4-second hint.
-const CLIP = 2, MORE = 4;
-const pool = every => SONGS.filter(s => every || s.sec); // by default only the songs that are not in the emoji quiz
-let easy = store.get('seconds-variants', false), g, started = false, heard = false, shownAt = 0;
-const fresh = every => ({
-  every, order: mix(pool(every).map(s => s.id)),
-  options: Object.fromEntries(pool(every).map(s => [s.id, mix([s.id, ...mix(pool(every).filter(o => o !== s).map(o => o.id)).slice(0, 3)])])),
-  pos: 0, open: false, hint: false, picked: null, got: {},
-});
-const valid = x => x && Array.isArray(x.order) && x.order.length === pool(x.every).length && x.order.every(byId) && x.options && x.got;
-g = store.get('seconds-game-2', null);
-if (!valid(g)) g = fresh(false);
-const save = () => store.set('seconds-game-2', g);
-const song = () => byId(g.order[g.pos]);
+let easy = store.get('seconds-variants', false), set = store.get('seconds-set', 'all'), g, started = false, heard = false, shownAt = 0;
+if (!SETS[set]) set = 'all';
+const rule = () => SETS[set];
+const byKey = key => rule().list.find(s => s.key === key);
+const short = s => s.title.split(':')[0]; // two films of one series, or two pieces of one song
+const close = keys => keys.some((k, i) => keys.slice(i + 1, i + 12).some(o => short(byKey(o)) === short(byKey(k)))); // equal titles must not stand near each other
+function shuffled(){ let keys; do keys = mix(rule().list.map(s => s.key)); while (close(keys)); return keys }
+function choices(s){
+  const names = new Set([short(s)]), out = [s.key];
+  for (const o of mix(rule().list)) if (out.length < 4 && !names.has(short(o))) { names.add(short(o)); out.push(o.key) }
+  return mix(out);
+}
+const fresh = () => ({order: shuffled(), options: Object.fromEntries(rule().list.map(s => [s.key, choices(s)])), pos: 0, open: false, step: 0, picked: null, got: {}});
+const valid = x => x && Array.isArray(x.order) && x.order.length === rule().list.length && x.order.every(k => byKey(k) && x.options?.[k]?.every(byKey)) && x.got;
+function load(){ g = store.get('seconds-game-3-' + set, null); if (!valid(g)) g = fresh() }
+const save = () => { store.set('seconds-game-3-' + set, g); store.set('seconds-set', set) };
+const song = () => byKey(g.order[g.pos]);
 const points = () => Object.values(g.got).reduce((a, b) => a + b, 0);
 const over = () => g.pos >= g.order.length;
-const clipLen = () => g.hint ? MORE : CLIP;
-const secondsWord = n => plural(n, 'секунду', 'секунды', 'секунд');
+const size = () => rule().steps[g.step]; // seconds, or pixels
 const all = (cls, text) => document.querySelectorAll('.' + cls).forEach(e => e.textContent = text);
+
+// ---- Artyom's picture ----
+let painted = '';
+function paint(){
+  const id = song().id, n = size(), key = id + n;
+  if (painted === key) return;
+  painted = key;
+  const [w, h] = {1: [1, 1], 8: [4, 2], 144: [16, 9]}[n], out = $('picture'), img = new Image();
+  out.width = w; out.height = h;
+  img.onload = () => {
+    if (painted !== key) return;
+    let from = img, a = 320, b = 180;
+    while (a > w * 2 || b > h * 2) { // each step makes the picture two times smaller, so every pixel is a true average
+      const c = document.createElement('canvas');
+      c.width = a = Math.max(w, Math.ceil(a / 2)); c.height = b = Math.max(h, Math.ceil(b / 2));
+      const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(from, 0, 0, a, b); from = c;
+    }
+    const x = out.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(from, 0, 0, w, h);
+  };
+  img.onerror = () => { if (painted === key) { painted = ''; say('Картинка не загрузилась. Проверьте интернет.') } };
+  img.src = 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg';
+}
 
 function draw(){
   save();
-  const done = over(), s = done ? null : song(), open = g.open && started;
-  XMAS.garland($('garland'), g.order.map((id, i) => id in g.got ? (g.got[id] ? 'right' : 'wrong') : i === g.pos && started ? 'now' : i < g.pos ? 'past' : ''));
+  const r = rule(), done = over(), s = done ? null : song(), open = g.open && started;
+  XMAS.garland($('garland'), g.order.map((k, i) => k in g.got ? (g.got[k] ? 'right' : 'wrong') : i === g.pos && started ? 'now' : i < g.pos ? 'past' : ''));
   $('mode').setAttribute('aria-pressed', easy);
+  $('head').textContent = r.head;
+  $('home').hidden = !started && !done;
   $('game').hidden = done; $('end').hidden = !done;
   if (done) return drawEnd();
   const listening = started && !open && kind === 'clip' && phase !== 'idle';
   $('app').className = [open && 'open', listening && 'listen', started ? 'round' : 'home', started && easy && 'easy'].filter(Boolean).join(' ');
 
-  $('balls').hidden = open;
+  const pic = started && !open && !!r.picture;
+  $('balls').hidden = open || pic;
   $('balls').classList.add('digits');
-  if (!open) XMAS.baubles($('balls'), started ? [String(clipLen())] : ['2', 'с', 'е', 'к'], started ? g.pos : 0);
+  if (!open) XMAS.baubles($('balls'), started ? [String(size())] : r.balls, started ? g.pos : 0);
   $('balls').classList.toggle('ring', listening && phase === 'play');
   $('intro').hidden = started;
-  $('rules').textContent = songsWord(g.order.length) + '. Вы слышите 2 секунды припева и называете песню.';
-  $('setNew').textContent = 'Новые ' + songsWord(pool(false).length);
-  $('setAll').textContent = 'Все ' + songsWord(SONGS.length);
-  $('setNew').setAttribute('aria-pressed', !g.every); $('setAll').setAttribute('aria-pressed', !!g.every);
+  $('ask').textContent = r.ask;
+  $('rules').textContent = r.rules(g.order.length);
+  for (const b of $('sets').children) b.setAttribute('aria-pressed', b.dataset.set === set);
 
-  $('clock').hidden = !started || open;
-  all('pos', 'Песня ' + (g.pos + 1) + ' из ' + g.order.length);
+  $('clock').hidden = !started || open || pic;
+  $('pixel').hidden = !pic;
+  if (pic) { paint(); $('size').textContent = pixels(size()) }
+  all('pos', r.one + ' ' + (g.pos + 1) + ' из ' + g.order.length);
   all('score', easy ? plural(points(), 'очко', 'очка', 'очков') : '');
-  $('state').textContent = listening ? (phase === 'play' ? 'Слушайте!' : 'Загрузка') : heard ? 'Какая песня?' : 'Готовы?';
+  $('state').textContent = listening ? (phase === 'play' ? 'Слушайте!' : 'Загрузка') : heard ? r.question : 'Готовы?';
 
   $('title').textContent = open ? s.title : '';
   $('artist').textContent = open ? s.artist : '';
 
   $('answers').hidden = !easy || !started || (g.open && !g.picked);
-  $('answers').replaceChildren(...(easy ? g.options[s.id] : []).map((id, i) => {
+  $('answers').replaceChildren(...(easy ? g.options[s.key] : []).map((k, i) => {
     const b = document.createElement('button'), n = document.createElement('span'), t = document.createElement('span');
-    const right = g.open && id === s.id, wrong = g.open && id === g.picked && id !== s.id;
-    n.textContent = right ? '✓' : wrong ? '✗' : i + 1; t.textContent = byId(id).title;
+    const right = g.open && k === s.key, wrong = g.open && k === g.picked && k !== s.key;
+    n.textContent = right ? '✓' : wrong ? '✗' : i + 1; t.textContent = byKey(k).title;
     b.className = right ? 'right' : wrong ? 'wrong' : ''; b.disabled = g.open; b.append(n, t);
-    b.onclick = () => pick(id);
+    b.onclick = () => pick(k);
     return b;
   }));
   $('start').hidden = started;
-  $('start').textContent = g.pos ? 'Продолжить с песни ' + (g.pos + 1) : 'Начать';
-  $('listen').hidden = !started || g.open;
+  $('start').textContent = g.pos ? 'Продолжить с номера ' + (g.pos + 1) : 'Начать';
+  $('again').hidden = started || !g.pos;
+  $('listen').hidden = !started || g.open || pic;
   $('listen').disabled = listening;
-  $('listen').textContent = heard ? 'Ещё раз' : 'Слушать ' + secondsWord(clipLen());
+  $('listen').textContent = heard ? 'Ещё раз' : 'Слушать ' + seconds(size());
   $('listen').classList.toggle('main', !heard);
-  $('show').hidden = !started || g.open || easy || !heard;
+  $('show').hidden = !started || g.open || easy || !(heard || pic);
+  $('show').textContent = r.show; $('replay').textContent = r.again;
   $('next').hidden = !started || !g.open;
   $('next').textContent = g.pos === g.order.length - 1 ? 'Результат' : 'Дальше';
   $('replay').hidden = !started || !g.open;
-  $('hint').hidden = !started || g.open || g.hint || !heard;
+  const more = r.steps[g.step + 1];
+  $('hint').hidden = !started || g.open || !more || !(heard || pic);
+  $('hint').textContent = more ? 'Дать ' + r.unit(more) : '';
 }
 function drawEnd(){
   const n = Object.values(g.got).filter(Boolean).length, count = g.order.length, scored = Object.keys(g.got).length > 0;
   $('app').className = '';
   $('total').textContent = scored ? n + ' из ' + count : 'С Рождеством!';
-  $('verdict').textContent = !scored ? 'Это были все ' + songsWord(count) + '. Ниже ответы.' : plural(points(), 'очко', 'очка', 'очков') + ' из ' + count * 2 + '. ' + (n === count ? 'Вы угадали всё!' : n >= count * .7 ? 'Отличный результат!' : n >= count * .4 ? 'Хороший результат.' : 'В следующий раз получится лучше.');
-  $('list').replaceChildren(...g.order.map(id => {
-    const s = byId(id), li = document.createElement('li'), t = document.createElement('div'), b = document.createElement('b'), a = document.createElement('small');
+  $('verdict').textContent = !scored ? 'Это конец категории: ' + rule().count(count) + '. Ниже ответы.' : plural(points(), 'очко', 'очка', 'очков') + ' из ' + count * rule().steps.length + '. ' + (n === count ? 'Вы угадали всё!' : n >= count * .7 ? 'Отличный результат!' : n >= count * .4 ? 'Хороший результат.' : 'В следующий раз получится лучше.');
+  $('list').replaceChildren(...g.order.map(k => {
+    const s = byKey(k), li = document.createElement('li'), t = document.createElement('div'), b = document.createElement('b'), a = document.createElement('small');
     b.textContent = s.title; a.textContent = s.artist; t.append(b, a); li.append(t);
-    if (id in g.got) { const m = document.createElement('span'); m.className = 'mark' + (g.got[id] ? '' : ' no'); m.textContent = g.got[id] ? 'Угадали' : 'Мимо'; li.append(m) }
+    if (k in g.got) { const m = document.createElement('span'); m.className = 'mark' + (g.got[k] ? '' : ' no'); m.textContent = g.got[k] ? 'Угадали' : 'Мимо'; li.append(m) }
     return li;
   }));
 }
 function begin(){ started = true; draw(); prepare() }
-function more(){ g.hint = true; playClip() }
+function more(){ g.step++; if (rule().picture) draw(); else playClip() }
 function reveal(){ g.open = true; shownAt = performance.now(); draw(); scrollTo(0, 0); playChorus() }
-function pick(id){ if (g.open) return; g.picked = id; g.got[song().id] = id === song().id ? (g.hint ? 1 : 2) : 0; reveal() }
+function pick(k){ if (g.open) return; g.picked = k; g.got[song().key] = k === song().key ? rule().steps.length - g.step : 0; reveal() }
 function next(){
   if (performance.now() - shownAt < 700) return; // a double click must not skip the song
-  stop(); heard = false; g.pos++; g.open = g.hint = false; g.picked = null; draw(); prepare(); scrollTo(0, 0);
+  stop(); heard = false; g.pos++; g.open = false; g.step = 0; g.picked = null; draw(); prepare(); scrollTo(0, 0);
 }
-function restart(every = g.every){ stop(); heard = false; g = fresh(every); started = false; draw(); scrollTo(0, 0) }
+function restart(){ stop(); heard = false; g = fresh(); started = false; draw(); scrollTo(0, 0) }
+function home(name = set){ // the start screen keeps the place in each category
+  stop(); heard = false; say(''); set = name; load(); started = false;
+  if (g.open) { g.pos++; g.open = false; g.step = 0; g.picked = null }
+  if (over()) g = fresh();
+  draw(); scrollTo(0, 0);
+}
 
 $('show').onclick = reveal;
 $('start').onclick = begin;
@@ -277,26 +338,26 @@ $('next').onclick = next;
 $('replay').onclick = () => playChorus();
 $('listen').onclick = playClip;
 $('hint').onclick = more;
-$('again').onclick = $('restart').onclick = () => restart();
-$('setNew').onclick = () => g.every && restart(false);
-$('setAll').onclick = () => g.every || restart(true);
+$('again').onclick = $('restart').onclick = restart;
+$('home').onclick = () => home();
+$('sets').append(...Object.entries(SETS).map(([key, r]) => { const b = document.createElement('button'); b.dataset.set = key; b.textContent = r.name; b.onclick = () => key === set || home(key); return b }));
 $('mode').onclick = () => { easy = !easy; store.set('seconds-variants', easy); draw() };
 addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey || over()) return;
-  if (easy && started && !g.open && /^[1-4]$/.test(e.key)) return pick(g.options[song().id][e.key - 1]);
+  if (easy && started && !g.open && /^[1-4]$/.test(e.key)) return pick(g.options[song().key][e.key - 1]);
   // one key for the full game: space, right arrow, or the forward button of a presentation remote
   const forward = e.code === 'ArrowRight' || e.code === 'PageDown' || (e.code === 'Space' && e.target.tagName !== 'BUTTON');
   if (!forward || e.repeat) return;
   e.preventDefault();
-  if (!started) begin(); else if (g.open) next(); else if (!heard) { if (phase === 'idle') playClip() } else if (!easy && phase === 'idle') reveal();
+  if (!started) begin(); else if (g.open) next(); else if (rule().picture) easy || reveal(); else if (!heard) { if (phase === 'idle') playClip() } else if (!easy && phase === 'idle') reveal();
 });
 
-// ---- Sound: the YouTube player plays the 2-second clip, and after the answer the 15-second chorus ----
+// ---- Sound: the YouTube player plays the short clip, and after the answer 15 seconds of music ----
 let player, ready = false, phase = 'idle', kind = 'clip', loaded = '', corrected = false, wanted = false, loadedAt = 0;
 // an ad, or a phone that blocks the automatic start
 const TAP = {clip: 'YouTube может сначала дать рекламу. Если звука долго нет, прокрутите вниз и нажмите на видео.', chorus: 'YouTube может сначала показать рекламу. Если видео стоит, нажмите на него.'};
 const say = text => $('note').textContent = $('tip').textContent = text;
-const startOf = s => Math.max(0, s.start + (store.get('pripevy-shifts', {})[s.id] || 0));
+const startOf = s => Math.max(0, s.start + (store.get('pripevy-shifts', {})[s.key] || 0));
 const fill = p => $(kind === 'clip' ? 'bar' : 'fill').style.transform = 'translateX(' + (Math.min(1, Math.max(0, p)) - 1) * 100 + '%)';
 function setPhase(p){ phase = p; if (kind === 'clip') draw() }
 function prepare(){ kind = 'clip'; fill(0); if (ready && !over() && !g.open) cue() }
@@ -320,7 +381,7 @@ function tick(){
   if (phase === 'load' && state !== 1 && performance.now() - loadedAt > 4000 && $('tip').textContent !== TAP[kind]) { say(TAP[kind]); if (!heard) { heard = true; draw() } } // a way forward if YouTube does not play
   if (state !== 1) return;
   if ($('tip').textContent === TAP[kind]) say('');
-  const t = player.getCurrentTime() || 0, a = startOf(song()), len = kind === 'clip' ? clipLen() : LEN;
+  const t = player.getCurrentTime() || 0, a = startOf(song()), len = kind === 'clip' ? size() : LEN;
   if (phase === 'load') {
     if (!corrected && Math.abs(t - a) > .35) { corrected = true; player.setVolume(0); player.seekTo(a, true); return }
     if (t < a - 1 || t > a + 3) return;
@@ -349,6 +410,7 @@ window.onYouTubeIframeAPIReady = () => {
     },
   });
 };
+load();
 draw();
 if (location.protocol === 'file:') $('tip').textContent = $('note').textContent = 'Чтобы играл припев, откройте квиз через файл «Start.command».';
 else {

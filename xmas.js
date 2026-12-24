@@ -90,6 +90,8 @@ const XMAS = (() => {
   }
   // marks: '' = not played, 'past' = played, 'now' = current, 'right' and 'wrong' = answers
   function garland(el, marks) {
+    const fit = Math.max(25, Math.floor(innerWidth / 9)); // a long list: show only the part with the current song
+    if (marks.length > fit) { const from = Math.floor(Math.max(0, marks.indexOf('now')) / fit) * fit; marks = marks.slice(from, from + fit) }
     if (!el.firstChild) {
       el.append(document.createElement('canvas'));
       new ResizeObserver(() => { fir(el); place(el) }).observe(el);
