@@ -1,0 +1,77 @@
+/* Christmas 2026: a winter postcard. Shared by index.html and quiz.html.
+   Shapes: buttons are pills, cards and panels have an 18px radius. One accent for actions: red. */
+:root{
+  color-scheme:dark;
+  --night:#0b2436;--plate:#0b2436e6;--snow:#f5fafd;--ink:#12303f;--soft:#3f5a68;
+  --red:#c3142d;--red-dark:#85091c;--green:#1c6a45;--gold:#ffd56b;--r:18px;
+  --candy:repeating-linear-gradient(-45deg,var(--red) 0 13px,var(--snow) 13px 26px,var(--green) 26px 39px,var(--snow) 39px 52px);
+  --cane:repeating-linear-gradient(-55deg,var(--red) 0 12px,var(--snow) 12px 24px);
+  --script:Lobster,"Golos Text",cursive;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--night)}
+body{margin:0;min-height:100dvh;color:var(--snow);font:17px/1.45 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--script);font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Layers: scene (-1), content (0), garland (1) */
+.scene{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(#0a2133 0,#123d56 46%,#3f6179 66%,#c98f8a 84%,#efc3a4 100%)}
+.village{position:absolute;left:0;bottom:0;width:100%;height:min(48vh,34vw + 130px)}
+.scene canvas{position:absolute;inset:0;width:100%;height:100%}
+
+header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;width:min(1480px,100% - 40px);margin-inline:auto;padding:12px 0 8px}
+h1{font-size:clamp(27px,3.1vw,44px)}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav button,nav a{display:grid;place-items:center;min-height:44px;padding:0 17px;font-size:15px;font-weight:600;border:1.5px solid #f5fafd8c;border-radius:999px;background:#0b243699;color:var(--snow);text-decoration:none;transition:background .2s,color .2s}
+nav button:hover,nav a:hover{background:#f5fafd2e}
+nav [aria-pressed=true]{background:var(--snow);border-color:var(--snow);color:var(--ink)}
+
+.garland{position:relative;z-index:1;height:74px;pointer-events:none}
+.garland canvas{position:absolute;inset:0;width:100%;height:100%}
+.garland i{--w:var(--b);position:absolute;width:var(--w);height:calc(var(--w)*1.45);margin-left:calc(var(--w)/-2);border-radius:50% 50% 50% 50%/36% 36% 64% 64%;background:color-mix(in srgb,var(--c) 38%,#0b2436);border:1px solid #f5fafd4d;transform-origin:50% 0;transition:transform .3s,background .3s}
+.garland i::before{content:"";position:absolute;left:25%;right:25%;top:-3px;height:4px;border-radius:2px;background:#0a2c21}
+.garland .past,.garland .right,.garland .wrong{background:radial-gradient(circle at 40% 45%,#fff 0,var(--c) 58%);border-color:transparent;box-shadow:0 0 calc(var(--w)*.8) var(--c)}
+.garland .right{--c:#5fd08c!important}
+.garland .wrong{--c:#ff5a5f!important}
+.garland .now{transform:scale(1.65);background:radial-gradient(circle at 40% 45%,#fff 0 30%,var(--gold) 90%);border-color:#fff;box-shadow:0 0 12px var(--gold)}
+
+/* Glass baubles: the thread starts behind the fir branches */
+.baubles{--gap:clamp(8px,1.5vw,26px);--d:min((100vw - 32px)/var(--n) - var(--gap),var(--max,25vh),var(--cap,240px));display:flex;justify-content:center;align-items:flex-start;gap:var(--gap);margin-top:-74px;min-height:calc(var(--d)*1.1 + 74px + var(--drop,12)*1vh)}
+.ball{display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:hang 1.5s ease-out calc(var(--i)*70ms) both}
+.ball i{width:2px;height:calc(28px + var(--k)*var(--drop,12)/12*1vh);background:#f0cf7d}
+.ball u{width:calc(var(--d)*.2);height:calc(var(--d)*.1);margin-bottom:-2px;border-radius:4px 4px 0 0;background:linear-gradient(90deg,#8f6a18,#ffe8a8 42%,#a97c1e)}
+.ball b{display:grid;place-items:center;width:var(--d);height:var(--d);border-radius:50%;font:400 calc(var(--d)*.56)/1 var(--script);color:var(--snow);
+  background:radial-gradient(ellipse 17% 11% at 31% 21%,#ffffffd9,#ffffff00),radial-gradient(circle at 68% 82%,#ffffff57 0,#ffffff00 34%),radial-gradient(circle at 40% 34%,color-mix(in srgb,var(--c) 76%,#fff) 0,var(--c) 48%,color-mix(in srgb,var(--c) 48%,#06121c) 100%);
+  box-shadow:0 14px 26px #06121c66}
+.ball b span,.stickers span{filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff)}
+.digits .ball b{font-size:calc(var(--d)*.66)}
+.digits .ball b span{filter:drop-shadow(0 3px 0 #06121c55)}
+@keyframes hang{0%{transform:rotate(12deg)}28%{transform:rotate(-6deg)}50%{transform:rotate(3.6deg)}72%{transform:rotate(-1.6deg)}100%{transform:none}}
+
+/* Postcard with a candy-cane edge */
+.card{color:var(--ink);border:11px solid transparent;border-radius:var(--r);background:linear-gradient(var(--snow),var(--snow)) padding-box,var(--candy) border-box;box-shadow:0 20px 44px #06121c73}
+.card :focus-visible{outline-color:var(--red)}
+.stamp{flex:none;width:96px;padding:9px;text-align:center;color:var(--snow);filter:drop-shadow(0 1px 2px #12303f80);transform:rotate(4deg);
+  background:radial-gradient(circle,#0000 3px,#fff 3.5px) -6px -6px/12px 12px}
+.stamp div{padding:7px 2px 6px;background:var(--green);font:600 11.5px/1.2 "Golos Text",sans-serif}
+.stamp span{display:block;font-size:38px;line-height:1.15}
+.stamp b{display:block;font:400 21px/1 var(--script)}
+
+.cane{height:14px;border-radius:7px;overflow:hidden;background:#12303f29}
+.cane i{display:block;height:100%;background:var(--cane);border-radius:7px;transform:translateX(-100%)}
+
+.btn{min-height:54px;padding:0 24px;border:0;border-radius:999px;background:var(--snow);color:var(--ink);font-weight:600;box-shadow:0 4px 0 #a9c0cf,0 10px 22px #06121c4d;transition:transform .12s,background .2s,color .2s}
+.btn:hover{background:#fff}
+.btn:active{transform:translateY(3px)}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--snow);box-shadow:0 4px 0 #06121c}
+.btn.main{background:var(--red);color:#fff;box-shadow:0 4px 0 var(--red-dark),0 10px 22px #06121c4d}
+.btn.main:hover{background:#d3203a}
+.btn.main.wait{background:var(--snow);color:var(--ink);box-shadow:0 4px 0 #a9c0cf,0 10px 22px #06121c4d}
+
+/* TV: guests read from the sofa */
+@media(min-width:1600px) and (min-height:850px){body{font-size:21px}.baubles{--cap:300px}header{width:min(1720px,100% - 60px)}nav button,nav a{min-height:52px;padding:0 24px;font-size:19px}h1{font-size:50px}.btn{min-height:66px;padding:0 32px}.stamp{width:124px}.stamp div{font-size:15px}.stamp span{font-size:52px}.stamp b{font-size:28px}}
+@media(max-height:720px) and (min-width:761px){.village{height:38vh}}
+@media(max-width:600px){header{width:calc(100% - 28px)}.garland{height:52px}.baubles{margin-top:-52px;min-height:calc(var(--d)*1.1 + 48px + var(--drop,12)*1vh)}.ball i{height:calc(20px + var(--k)*var(--drop,12)/12*1vh)}.card{border-width:8px}nav button,nav a{padding:0 13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

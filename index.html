@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Праздничные припевы. Рождество 2026</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="32 песни, по 15 секунд каждого припева.">
+<meta property="og:title" content="Праздничные припевы. Рождество 2026">
+<meta property="og:description" content="32 песни, по 15 секунд каждого припева.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Lobster&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="xmas.css?v=3">
+<style>
+main{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(18px,2.4vw,36px);width:min(1480px,100% - 40px);margin:clamp(6px,1.6vh,18px) auto 0;padding-bottom:36px;align-items:start}
+.deck{position:sticky;top:16px}
+
+/* Postcard with the player */
+.card{padding:clamp(12px,1.4vw,20px)}
+.label{display:flex;gap:16px;align-items:center;min-height:70px;margin-bottom:12px}
+.label .text{flex:1}
+.num{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;font:400 29px/1 var(--script);color:#fff;background:radial-gradient(ellipse 20% 13% at 32% 22%,#ffffffcc,#ffffff00),radial-gradient(circle at 40% 34%,#d5475a,var(--red) 50%,#6d0a1a)}
+.title{font:400 clamp(25px,2.6vw,38px)/1.12 var(--script)}
+.artist{margin-top:3px;color:var(--soft)}
+.window{position:relative;display:grid;place-items:center;aspect-ratio:16/9;min-height:200px;border-radius:8px;overflow:hidden;background:var(--night);color:var(--snow)}
+.window iframe,.window #player{width:100%;height:100%;border:0;display:block}
+.hint{text-align:center;padding:20px;max-width:34ch;margin:auto}
+.reels{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:12px}
+.flake{font:400 40px/1 "Zapf Dingbats","Segoe UI Symbol",sans-serif;color:#2c6f96}
+.playing .flake{animation:spin 5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.time{display:flex;justify-content:space-between;margin-top:5px;font-size:15px;font-variant-numeric:tabular-nums;color:var(--soft)}
+.tune{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:15px}
+.tune span{margin-right:auto}
+.tune button{min-height:44px;min-width:58px;padding:0 14px;border:1.5px solid #12303f73;border-radius:999px;background:transparent}
+.tune button:hover{background:#12303f14}
+.tune b{font-variant-numeric:tabular-nums}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.controls .btn{padding:0 clamp(14px,1.5vw,24px)}
+.controls .main{flex:1 1 140px}
+
+/* Guess mode: the player gets small, the number gets large */
+.guess .window{aspect-ratio:auto;height:clamp(226px,22vw,380px);grid-template-columns:minmax(0,1fr) 216px;padding:12px}
+.guess .window #player,.guess .window iframe{width:216px;height:200px;align-self:end}
+.big{display:none;place-items:center;height:min(300px,88%);aspect-ratio:1;border-radius:50%;font:400 clamp(60px,9vw,120px)/1 var(--script);background:radial-gradient(ellipse 17% 11% at 31% 21%,#ffffffd9,#ffffff00),radial-gradient(circle at 40% 34%,#d5475a,var(--red) 50%,#6d0a1a)}
+.guess .big{display:grid}
+.guess .hint{display:none}
+
+/* Songs */
+.songs{padding:14px;border-radius:var(--r);background:var(--plate)}
+ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(236px,100%),1fr));gap:8px;list-style:none;margin:0;padding:0}
+li.head{grid-column:1/-1;padding:6px 6px 2px;font:400 25px/1.2 var(--script)}
+li.head:not(:first-child){padding-top:16px}
+li button{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:11px;align-items:center;width:100%;height:100%;min-height:58px;padding:7px 14px 7px 10px;border:0;border-radius:12px;background:var(--snow);color:var(--ink);text-align:left;transition:background .15s}
+li button:hover{background:#dcebf5}
+li .n{display:grid!important;place-items:center;width:34px;height:34px;border-radius:50%;background:#d5e4ee;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+li .t{font-weight:600;line-height:1.2}
+li .a{font-size:14px;line-height:1.25;color:var(--soft)}
+li .s{font-size:14px;font-variant-numeric:tabular-nums;color:var(--soft)}
+li.done .n{background:var(--green);color:#fff}
+li.on button{background:var(--red)}
+li.on button,li.on .a,li.on .s{color:#fff}
+li.on .n{background:#fff;color:var(--red)}
+@media(min-width:1600px) and (min-height:850px){main{width:min(1720px,100% - 60px)}li .a,li .s{font-size:16px}.time,.tune{font-size:18px}.artist{font-size:21px}ol{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.deck{position:static}}
+@media(max-width:520px){main{width:calc(100% - 28px)}.window{aspect-ratio:auto;height:205px}.guess .window{grid-template-columns:minmax(0,1fr) 204px;padding:8px}.guess .window #player,.guess .window iframe{width:204px}.controls .btn{flex:1 1 auto}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Праздничные припевы</h1>
+  <nav>
+    <a href="quiz.html">Квиз по эмодзи</a>
+    <button id="guess" aria-pressed="false">Угадай мелодию</button>
+    <button id="shuffle" aria-pressed="false">Перемешать</button>
+  </nav>
+</header>
+<div class="garland" id="garland" aria-hidden="true"></div>
+<main id="app">
+  <section class="deck" aria-label="Плеер">
+    <div class="card">
+      <div class="label"><div class="num" id="num">1</div><div class="text"><div class="title" id="title"></div><div class="artist" id="artist"></div></div></div>
+      <div class="window"><div class="big" id="big" aria-hidden="true">1</div><div id="player"><p class="hint" id="hint">Загружаю плеер YouTube…</p></div></div>
+      <div class="reels">
+        <div class="flake" aria-hidden="true">❄&#xFE0E;</div>
+        <div><div class="cane"><i id="fill"></i></div><div class="time"><span id="left">15 с</span><span id="status" role="status"></span></div></div>
+        <div class="flake" aria-hidden="true">❄&#xFE0E;</div>
+      </div>
+      <div class="tune"><span>Начало припева: <b id="start"></b></span><button id="reset">Сбросить</button><button id="minus" aria-label="Начать на секунду раньше">−1 с</button><button id="plus" aria-label="Начать на секунду позже">+1 с</button></div>
+    </div>
+    <div class="controls">
+      <button id="prev" class="btn">Назад</button>
+      <button id="play" class="btn main">Играть припев</button>
+      <button id="next" class="btn">Дальше</button>
+      <button id="reveal" class="btn" hidden>Показать ответ</button>
+      <button id="chain" class="btn" aria-pressed="false">Все подряд</button>
+    </div>
+  </section>
+  <section class="songs" aria-label="Список песен"><ol id="list"></ol></section>
+</main>
+<script src="songs.js?v=3"></script>
+<script src="xmas.js?v=3"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)) } catch {} },
+};
+const shifts = store.get('pripevy-shifts', {});   // video id -> seconds the user added
+let order = SONGS.map((_, i) => i);
+let shuffled = false, loadedAt = 0, pos = 0, phase = 'idle', corrected = false, guess = store.get('pripevy-guess', false), chain = false, ready = false, player, nextTimer;
+const heard = new Set(), open = new Set();
+
+const song = () => SONGS[order[pos]];
+const startOf = s => Math.max(0, s.start + (shifts[s.id] || 0));
+const clock = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+const hidden = s => guess && !open.has(s.id);
+
+const heading = text => { const li = document.createElement('li'); li.className = 'head'; li.textContent = text; return li };
+function drawList(){
+  const items = order.map((k, i) => {
+    const s = SONGS[k], li = document.createElement('li'), b = document.createElement('button');
+    li.className = (i === pos ? 'on ' : '') + (heard.has(s.id) ? 'done' : '');
+    if (i === pos) b.setAttribute('aria-current', 'true');
+    const add = (cls, text, to = b) => { const e = document.createElement('span'); e.className = cls; e.textContent = text; e.style.display = 'block'; to.append(e); return e };
+    add('n', i + 1);
+    const mid = add('m', '');
+    add('t', hidden(s) ? 'Песня ' + (i + 1) : s.title, mid);
+    if (!hidden(s)) add('a', s.artist, mid);
+    add('s', hidden(s) ? '' : clock(startOf(s)));
+    b.onclick = () => play(i);
+    li.append(b);
+    return li;
+  });
+  if (!shuffled) { items.splice(SONGS.findIndex(s => s.extra), 0, heading('Новые песни')); items.unshift(heading('Первые 20 песен')) }
+  $('list').replaceChildren(...items);
+  XMAS.garland($('garland'), order.map((k, i) => i === pos ? 'now' : heard.has(SONGS[k].id) ? 'past' : ''));
+}
+function draw(){
+  const s = song(), h = hidden(s);
+  $('num').textContent = $('big').textContent = pos + 1;
+  $('title').textContent = h ? 'Что это за песня?' : s.title;
+  $('artist').textContent = h ? 'Видео может показать название. Поверните экран к себе.' : s.artist;
+  $('start').textContent = clock(startOf(s));
+  $('reset').hidden = !shifts[s.id];
+  $('reveal').hidden = !h;
+  $('guess').setAttribute('aria-pressed', guess);
+  $('chain').setAttribute('aria-pressed', chain);
+  $('app').classList.toggle('guess', h);
+  $('play').textContent = phase === 'play' || phase === 'load' ? 'Пауза' : phase === 'pause' ? 'Продолжить' : phase === 'done' ? 'Ещё раз' : 'Играть припев';
+  $('app').classList.toggle('playing', phase === 'play');
+  drawList();
+}
+function progress(p){
+  p = Math.min(1, Math.max(0, p));
+  $('fill').style.transform = 'translateX(' + (p - 1) * 100 + '%)';
+  $('left').textContent = Math.ceil(LEN * (1 - p)) + ' с';
+}
+function setPhase(p){ phase = p; $('status').textContent = {load:'Загрузка…', play:'Играет', pause:'Пауза', done:'Конец припева'}[p] || ''; draw(); }
+
+function play(i){
+  clearTimeout(nextTimer);
+  if (i !== undefined) pos = (i + order.length) % order.length;
+  progress(0);
+  if (!ready) { draw(); return }
+  corrected = false; loadedAt = performance.now();
+  setPhase('load');
+  player.setVolume(100);
+  player.loadVideoById({videoId: song().id, startSeconds: startOf(song())});
+}
+function select(i){ // move without sound when nothing plays
+  if (phase === 'play' || phase === 'load' || chain) return play(i);
+  clearTimeout(nextTimer);
+  pos = (i + order.length) % order.length; progress(0); setPhase('idle');
+}
+function toggle(){
+  if (phase === 'play' || phase === 'load') { player.pauseVideo(); setPhase('pause') }
+  else if (phase === 'pause') { player.playVideo(); setPhase('play') }
+  else play();
+}
+function tick(){
+  if (!ready || (phase !== 'load' && phase !== 'play')) return;
+  const t = player.getCurrentTime() || 0, st = player.getPlayerState(), a = startOf(song());
+  if (phase === 'load') {
+    if (st !== 1) { if (st !== 3 && performance.now() - loadedAt > 4000) $('status').textContent = 'Нажмите на видео'; return } // phones can block the automatic start
+    // YouTube starts at the nearest keyframe, so go to the exact second one time
+    if (!corrected && Math.abs(t - a) > .35) { corrected = true; player.seekTo(a, true); return }
+    if (t < a - 1 || t > a + 3) return;
+    setPhase('play');
+  }
+  const p = (t - a) / LEN;
+  progress(p);
+  const left = (1 - p) * LEN; // fade out in the last second
+  if (st === 1 && left < 1.2) player.setVolume(Math.round(100 * Math.max(.05, left / 1.2)));
+  if (p >= 1) {
+    player.pauseVideo(); player.setVolume(100);
+    heard.add(song().id);
+    setPhase('done');
+    if (chain) {
+      if (pos < order.length - 1) nextTimer = setTimeout(() => play(pos + 1), guess ? 6000 : 1200);
+      else { chain = false; draw() }
+    }
+  }
+}
+setInterval(tick, 80);
+
+function shift(d){
+  const s = song();
+  if (d === 0) delete shifts[s.id];
+  else shifts[s.id] = Math.max(-s.start, (shifts[s.id] || 0) + d);
+  store.set('pripevy-shifts', shifts);
+  play();
+}
+$('play').onclick = toggle;
+$('prev').onclick = () => select(pos - 1);
+$('next').onclick = () => select(pos + 1);
+$('minus').onclick = () => shift(-1);
+$('plus').onclick = () => shift(1);
+$('reset').onclick = () => shift(0);
+$('reveal').onclick = () => { open.add(song().id); draw() };
+$('chain').onclick = () => { chain = !chain; clearTimeout(nextTimer); if (chain && phase !== 'play' && phase !== 'load') play(phase === 'done' ? pos + 1 : pos); else draw() };
+$('guess').onclick = () => { guess = !guess; open.clear(); store.set('pripevy-guess', guess); draw() };
+$('shuffle').onclick = () => {
+  shuffled = !shuffled;
+  $('shuffle').setAttribute('aria-pressed', shuffled);
+  order = SONGS.map((_, i) => i);
+  if (shuffled) for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]] }
+  if (ready) player.pauseVideo();
+  clearTimeout(nextTimer); chain = false; pos = 0; heard.clear(); open.clear(); progress(0); setPhase('idle');
+};
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.code === 'Space' && e.target.tagName !== 'BUTTON') { e.preventDefault(); toggle() }
+  if (e.code === 'ArrowRight') select(pos + 1);
+  if (e.code === 'ArrowLeft') select(pos - 1);
+});
+
+function fail(text){ $('status').textContent = text }
+window.onYouTubeIframeAPIReady = () => {
+  player = new YT.Player('player', {
+    host: 'https://www.youtube-nocookie.com', width: '100%', height: '100%', videoId: SONGS[order[0]].id,
+    playerVars: {playsinline: 1, rel: 0, controls: 0, disablekb: 1, iv_load_policy: 3, start: Math.floor(startOf(song())), origin: location.origin},
+    events: {
+      onReady(){ ready = true; draw() },
+      onStateChange(e){
+        // the viewer used the controls of the YouTube player itself
+        if (e.data === 2 && phase === 'play') setPhase('pause');
+        if (e.data === 1 && phase === 'pause') setPhase('play');
+        if (e.data === 1 && phase === 'idle') { corrected = false; setPhase('load') }
+      },
+      onError(e){
+        setPhase('idle');
+        fail(e.data === 101 || e.data === 150 ? 'Владелец запретил показ вне YouTube' : e.data === 100 ? 'Видео удалено' : 'Ошибка YouTube ' + e.data);
+        if (chain && pos < order.length - 1) nextTimer = setTimeout(() => play(pos + 1), 2500);
+      },
+    },
+  });
+};
+progress(0); draw();
+if (location.protocol === 'file:') $('hint').textContent = 'Откройте страницу двойным щелчком по файлу «Start.command». YouTube не играет в файлах, открытых напрямую.';
+else {
+  const s = document.createElement('script');
+  s.src = 'https://www.youtube.com/iframe_api';
+  s.onerror = () => $('hint').textContent = 'Плеер YouTube не загрузился. Проверьте интернет и обновите страницу.';
+  document.head.append(s);
+}
+}
+</script>
+</body>
+</html>

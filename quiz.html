@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Песни по эмодзи. Рождество 2026</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Угадайте песню по эмодзи за 10 секунд, потом слушайте припев.">
+<meta property="og:title" content="Песни по эмодзи. Рождество 2026">
+<meta property="og:description" content="Угадайте песню по эмодзи за 10 секунд, потом слушайте припев.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Lobster&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="xmas.css?v=3">
+<style>
+main{width:min(1400px,100% - 40px);margin-inline:auto;padding-bottom:28px}
+.easy{--max:17vh;--drop:7}
+
+/* Start */
+.intro{display:grid;justify-items:center;text-align:center;margin-top:8px}
+.intro h2{font-size:clamp(40px,6.4vw,92px);text-shadow:0 3px 0 #06121c66}
+.intro p{margin:6px 0 0;font-size:clamp(18px,1.7vw,23px)}
+.sets{display:flex;gap:6px;margin-top:18px;padding:6px;border-radius:999px;background:var(--plate)}
+.sets button{min-height:46px;padding:0 22px;border:0;border-radius:999px;background:transparent;font-weight:600;transition:background .2s,color .2s}
+.sets [aria-pressed=true]{background:var(--snow);color:var(--ink)}
+.home{--max:21vh;--drop:7}
+
+/* 10 seconds to think */
+.clock{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center;width:min(860px,100%);margin:clamp(12px,3vh,34px) auto 0;padding:10px 26px;border-radius:var(--r);background:var(--plate)}
+.clock b{font:400 clamp(44px,5vw,70px)/1 var(--script);min-width:1.1em;text-align:right;color:var(--gold)}
+.clock .cane{background:#f5fafd2e;height:18px;border-radius:9px}
+.clock .cane i{transform:none;border-radius:9px}
+.count{font-weight:600}
+.count em{display:block;font-style:normal;font-weight:400;font-size:15px}
+.who{width:fit-content;margin:14px auto 0;padding:8px 24px;border-radius:999px;background:var(--snow);color:var(--ink);font-size:clamp(20px,2.2vw,30px);font-weight:600;text-align:center}
+
+/* The postcard: video on the left, song on the right. Offscreen until the answer, because YouTube needs a visible size */
+.card{position:absolute;left:-9999px;width:900px;visibility:hidden;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(18px,2.4vw,38px);padding:clamp(12px,1.6vw,24px)}
+.open .card{position:relative;left:0;width:min(1240px,100%);margin:clamp(6px,2vh,26px) auto 0;visibility:visible;animation:post .55s cubic-bezier(.16,1,.3,1)}
+@keyframes post{from{transform:translateY(34px) rotate(-1.4deg)}to{transform:none}}
+.screen{width:100%;aspect-ratio:16/9;max-height:56vh;border-radius:8px;overflow:hidden;background:var(--night)}
+.easy .screen{max-height:36vh}
+.screen iframe,.screen #player{display:block;width:100%;height:100%;border:0}
+.video .cane{margin-top:12px}
+.note{margin:8px 0 0;font-size:15px;color:var(--soft)}
+.note:empty{display:none}
+.song{display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.top .count{color:var(--soft)}
+.song h2{margin-top:auto;padding-top:10px;font-size:clamp(32px,4.1vw,62px);overflow-wrap:break-word}
+.song .artist{margin:8px 0 0;font-size:clamp(18px,1.7vw,25px);font-weight:600}
+.stickers{display:flex;flex-wrap:wrap;gap:.1em .3em;margin-top:18px;font-size:clamp(28px,2.7vw,42px);line-height:1.25}
+.song .why{margin:12px 0 auto;padding-bottom:6px;color:var(--soft)}
+
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(1000px,100%);margin:clamp(12px,2.4vh,24px) auto 0}
+.answers button{display:flex;gap:14px;align-items:center;min-height:56px;padding:8px 24px;border:0;border-radius:999px;background:var(--snow);color:var(--ink);font-weight:600;font-size:19px;line-height:1.2;text-align:left;box-shadow:0 4px 0 #a9c0cf;transition:transform .12s}
+.answers button:not(:disabled):hover{background:#fff}
+.answers button:not(:disabled):active{transform:translateY(3px)}
+.answers button:disabled{cursor:default;background:#cbd9e3;color:#3f5a68;box-shadow:none}
+.answers .right:disabled{background:var(--green);color:#fff}
+.answers .wrong:disabled{background:var(--red);color:#fff}
+.answers span:first-child{flex:none;width:1.1em}
+
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:clamp(16px,3vh,30px) auto 0}
+.actions .main{min-width:min(340px,100%);min-height:64px;font-size:21px}
+.actions .btn{min-height:64px}
+.easy .actions .btn{min-height:54px}
+
+/* Results */
+.end{text-align:center;margin-top:10px}
+.end h2{font-size:clamp(42px,6.6vw,92px);text-shadow:0 3px 0 #06121c66}
+.end p{margin:4px 0 0;font-size:20px}
+.end ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:10px;list-style:none;margin:22px 0 0;padding:16px;border-radius:var(--r);background:var(--plate);text-align:left}
+.end li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 18px;border-radius:12px;background:var(--snow);color:var(--ink)}
+.end li b{display:block;font-weight:600;line-height:1.25}
+.end li small{font-size:15px;color:var(--soft)}
+.end li .e{grid-column:1/-1;font-size:22px;letter-spacing:.08em}
+.end .mark{padding:3px 12px;border-radius:999px;font-size:14px;font-weight:600;color:#fff;background:var(--green)}
+.end .mark.no{background:var(--red)}
+@media(min-width:1600px) and (min-height:850px){
+  main{width:min(1640px,100% - 60px)}
+  .open .card{width:min(1540px,100%)}.clock{width:min(1120px,100%)}.clock b{font-size:84px}.clock .cane{height:24px;border-radius:12px}
+  .count em,.note{font-size:18px}.song .artist{font-size:31px}.song h2{font-size:78px}.stickers{font-size:52px}
+  .answers{width:min(1240px,100%)}.answers button{min-height:68px;font-size:25px}.actions .btn{min-height:76px}.actions .main{min-width:430px;font-size:27px}.easy .actions .btn{min-height:66px}.easy .song h2{font-size:62px}
+  .sets button{min-height:58px;padding:0 30px}
+}
+@media(max-height:720px) and (min-width:761px){ /* low laptop window */
+  .home{--max:18vh;--drop:4}.intro{margin-top:0}.intro h2{font-size:clamp(38px,10vh,68px)}.intro p{margin-top:8px;padding:5px 20px;border-radius:999px;background:var(--plate);font-size:17px}.sets{margin-top:10px}
+  .open .card{width:min(1080px,100%)}.screen{max-height:44vh}.easy .screen{max-height:28vh}.easy .song h2{font-size:34px}.easy .stamp{display:none}.actions{margin-top:14px}.actions .btn,.actions .main{min-height:54px}.answers button{min-height:48px}
+  .open.easy .answers{grid-template-columns:repeat(4,minmax(0,1fr));width:min(1200px,100%)}.open.easy .answers button{padding:6px 18px;font-size:16px}
+}
+@media(max-width:760px){
+  main{width:calc(100% - 28px)}
+  .open .card{grid-template-columns:minmax(0,1fr);gap:14px}
+  .screen{height:205px;aspect-ratio:auto}
+  .song h2{padding-top:0}.stamp{display:none}
+  .clock{gap:14px;padding:10px 16px}
+}
+@media(max-width:520px){.answers{grid-template-columns:minmax(0,1fr);gap:9px}.answers button{min-height:50px;font-size:17px}.easy{--max:14vh;--drop:5}.sets button{padding:0 16px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Угадай песню по эмодзи</h1>
+  <nav>
+    <button id="mode" aria-pressed="false">Варианты ответа</button>
+    <button id="again">Начать заново</button>
+    <a href="index.html">Все припевы</a>
+  </nav>
+</header>
+<div class="garland" id="garland" aria-hidden="true"></div>
+<main id="app">
+  <section id="game">
+    <div class="baubles" id="balls"></div>
+    <div class="intro" id="intro">
+      <h2>С Рождеством!</h2>
+      <p id="rules"></p>
+      <div class="sets" role="group" aria-label="Сколько песен"><button id="setAll"></button><button id="setFirst"></button></div>
+    </div>
+    <div class="clock" id="clock">
+      <div class="count"><span class="pos"></span><em class="score"></em></div>
+      <div class="cane"><i id="sand"></i></div>
+      <b id="secs" role="timer">10</b>
+    </div>
+    <p class="who" id="hintText" hidden></p>
+    <div class="card" id="card">
+      <div class="video"><div class="screen"><div id="player"></div></div><div class="cane"><i id="fill"></i></div><p class="note" id="note"></p></div>
+      <div class="song">
+        <div class="top"><div class="count"><span class="pos"></span><em class="score" role="status"></em></div><div class="stamp" aria-hidden="true"><div>Рождество<span>🎄</span><b>2026</b></div></div></div>
+        <h2 id="title"></h2><p class="artist" id="artist"></p>
+        <div class="stickers" id="stickers"></div><p class="why" id="why"></p>
+      </div>
+    </div>
+    <div class="answers" id="answers"></div>
+    <div class="actions">
+      <button id="start" class="btn main">Начать</button>
+      <button id="show" class="btn main">Показать песню</button>
+      <button id="next" class="btn main">Дальше</button>
+      <button id="replay" class="btn">Припев ещё раз</button>
+      <button id="hint" class="btn">Подсказка: кто поёт</button>
+    </div>
+  </section>
+  <section id="end" class="end" hidden>
+    <h2 id="total"></h2><p id="verdict"></p>
+    <div class="actions"><button id="restart" class="btn main">Играть ещё раз</button></div>
+    <ul id="list"></ul>
+  </section>
+</main>
+<script src="songs.js?v=3"></script>
+<script src="xmas.js?v=3"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)) } catch {} },
+};
+const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a };
+const byId = id => SONGS.find(s => s.id === id);
+const plural = (n, a, b, c) => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 11 || n % 100 > 14) ? b : c);
+const songsWord = n => plural(n, 'песня', 'песни', 'песен');
+
+// ---- Game ----
+// Show mode (default): emoji for THINK seconds, one button shows and plays the song, no points.
+// Answer choices mode: 2 points for an answer, 1 point after the hint.
+const THINK = 10;
+const pool = first => SONGS.filter(s => !first || !s.extra);
+let easy = store.get('emoji-variants', false), g, started = false, deadline = 0, shownAt = 0;
+const fresh = first => ({
+  first, order: mix(pool(first).map(s => s.id)),
+  options: Object.fromEntries(pool(first).map(s => [s.id, mix([s.id, ...mix(pool(first).filter(o => o !== s).map(o => o.id)).slice(0, 3)])])),
+  pos: 0, open: false, hint: false, picked: null, got: {},
+});
+const valid = x => x && Array.isArray(x.order) && x.order.length === pool(x.first).length && x.order.every(byId) && x.options && x.got;
+g = store.get('emoji-game-3', null);
+if (!valid(g)) g = fresh(false);
+const save = () => store.set('emoji-game-3', g);
+const song = () => byId(g.order[g.pos]);
+const points = () => Object.values(g.got).reduce((a, b) => a + b, 0);
+const over = () => g.pos >= g.order.length;
+const all = (cls, text) => document.querySelectorAll('.' + cls).forEach(e => e.textContent = text);
+
+function draw(){
+  save();
+  const done = over(), s = done ? null : song(), open = g.open && started;
+  XMAS.garland($('garland'), g.order.map((id, i) => id in g.got ? (g.got[id] ? 'right' : 'wrong') : i === g.pos && started ? 'now' : i < g.pos ? 'past' : ''));
+  $('mode').setAttribute('aria-pressed', easy);
+  $('game').hidden = done; $('end').hidden = !done;
+  if (done) return drawEnd();
+  $('app').className = [open && 'open', started ? easy && 'easy' : 'home'].filter(Boolean).join(' ');
+
+  $('balls').hidden = open;
+  $('balls').classList.toggle('digits', !started);
+  if (!open) XMAS.baubles($('balls'), started ? s.emoji.split(' ') : ['2', '0', '2', '6'], started ? g.pos : 0);
+  $('intro').hidden = started;
+  $('rules').textContent = songsWord(g.order.length) + '. На каждую 10 секунд, потом ответ и припев.';
+  $('setAll').textContent = 'Все ' + songsWord(SONGS.length);
+  $('setFirst').textContent = 'Первые ' + pool(true).length;
+  $('setAll').setAttribute('aria-pressed', !g.first); $('setFirst').setAttribute('aria-pressed', !!g.first);
+
+  $('clock').hidden = !started || open;
+  all('pos', 'Песня ' + (g.pos + 1) + ' из ' + g.order.length);
+  all('score', easy ? plural(points(), 'очко', 'очка', 'очков') : '');
+  $('hintText').hidden = !started || !g.hint || open;
+  $('hintText').textContent = s.artist;
+
+  $('title').textContent = open ? s.title : '';
+  $('artist').textContent = open ? s.artist : '';
+  $('why').textContent = open ? s.why : '';
+  $('stickers').replaceChildren(...(open ? s.emoji.split(' ') : []).map(e => { const x = document.createElement('span'); x.textContent = e; return x }));
+
+  $('answers').hidden = !easy || !started || (g.open && !g.picked);
+  $('answers').replaceChildren(...(easy ? g.options[s.id] : []).map((id, i) => {
+    const b = document.createElement('button'), n = document.createElement('span'), t = document.createElement('span');
+    const right = g.open && id === s.id, wrong = g.open && id === g.picked && id !== s.id;
+    n.textContent = right ? '✓' : wrong ? '✗' : i + 1; t.textContent = byId(id).title;
+    b.className = right ? 'right' : wrong ? 'wrong' : ''; b.disabled = g.open; b.append(n, t);
+    b.onclick = () => pick(id);
+    return b;
+  }));
+  $('start').hidden = started;
+  $('start').textContent = g.pos ? 'Продолжить с песни ' + (g.pos + 1) : 'Начать';
+  $('show').hidden = !started || g.open || easy;
+  $('next').hidden = !started || !g.open;
+  $('next').textContent = g.pos === g.order.length - 1 ? 'Результат' : 'Дальше';
+  $('replay').hidden = !started || !g.open;
+  $('hint').hidden = !started || g.open || g.hint;
+}
+function drawEnd(){
+  const n = Object.values(g.got).filter(Boolean).length, count = g.order.length, scored = Object.keys(g.got).length > 0;
+  $('app').className = '';
+  $('total').textContent = scored ? n + ' из ' + count : 'С Рождеством!';
+  $('verdict').textContent = !scored ? 'Это были все ' + songsWord(count) + '. Ниже ответы.' : plural(points(), 'очко', 'очка', 'очков') + ' из ' + count * 2 + '. ' + (n === count ? 'Вы угадали всё!' : n >= count * .7 ? 'Отличный результат!' : n >= count * .4 ? 'Хороший результат.' : 'В следующий раз получится лучше.');
+  $('list').replaceChildren(...g.order.map(id => {
+    const s = byId(id), li = document.createElement('li'), t = document.createElement('div'), b = document.createElement('b'), a = document.createElement('small'), e = document.createElement('div');
+    b.textContent = s.title; a.textContent = s.artist; t.append(b, a); e.className = 'e'; e.textContent = s.emoji; li.append(t);
+    if (id in g.got) { const m = document.createElement('span'); m.className = 'mark' + (g.got[id] ? '' : ' no'); m.textContent = g.got[id] ? 'Угадали' : 'Мимо'; li.append(m) }
+    li.append(e); return li;
+  }));
+}
+function think(){ deadline = performance.now() + THINK * 1000; sand() }
+function sand(){ // the countdown; the button gets its colour when the time is up
+  if (!started || over() || g.open) return;
+  const left = Math.max(0, deadline - performance.now()) / 1000;
+  $('sand').style.transform = 'translateX(' + (left / THINK - 1) * 100 + '%)';
+  $('secs').textContent = Math.ceil(left);
+  $('show').classList.toggle('wait', left > 0);
+}
+function begin(){ started = true; draw(); if (!g.open) think() }
+function reveal(){ g.open = true; shownAt = performance.now(); draw(); playChorus() }
+function pick(id){ if (g.open) return; g.picked = id; g.got[song().id] = id === song().id ? (g.hint ? 1 : 2) : 0; reveal() }
+function next(){
+  if (performance.now() - shownAt < 700) return; // a double click must not skip the song
+  stopChorus(); g.pos++; g.open = g.hint = false; g.picked = null; draw(); if (!over()) think(); scrollTo(0, 0);
+}
+function restart(first = g.first){ stopChorus(); g = fresh(first); started = false; draw(); scrollTo(0, 0) }
+
+$('show').onclick = reveal;
+$('start').onclick = begin;
+$('next').onclick = next;
+$('replay').onclick = () => playChorus();
+$('hint').onclick = () => { g.hint = true; draw() };
+$('again').onclick = $('restart').onclick = () => restart();
+$('setAll').onclick = () => g.first && restart(false);
+$('setFirst').onclick = () => g.first || restart(true);
+$('mode').onclick = () => { easy = !easy; store.set('emoji-variants', easy); draw() };
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || over()) return;
+  if (easy && started && !g.open && /^[1-4]$/.test(e.key)) return pick(g.options[song().id][e.key - 1]);
+  // one key for the full game: space, right arrow, or the forward button of a presentation remote
+  const forward = e.code === 'ArrowRight' || e.code === 'PageDown' || (e.code === 'Space' && e.target.tagName !== 'BUTTON');
+  if (!forward || e.repeat) return;
+  e.preventDefault();
+  if (!started) begin(); else if (g.open) next(); else if (!easy) reveal();
+});
+
+// ---- Chorus: 15 seconds in the YouTube player, only after the answer ----
+let player, ready = false, phase = 'idle', corrected = false, wanted = false, loadedAt = 0;
+const TAP = 'Нажмите на видео, чтобы включить припев.'; // phones can block the automatic start
+const startOf = s => Math.max(0, s.start + (store.get('pripevy-shifts', {})[s.id] || 0));
+const fill = p => $('fill').style.transform = 'translateX(' + (Math.min(1, Math.max(0, p)) - 1) * 100 + '%)';
+function playChorus(){
+  fill(0);
+  if (!ready) { wanted = true; return }
+  wanted = false; corrected = false; phase = 'load'; loadedAt = performance.now();
+  if (location.protocol !== 'file:') $('note').textContent = '';
+  player.setVolume(100);
+  player.loadVideoById({videoId: song().id, startSeconds: startOf(song())});
+}
+function stopChorus(){ wanted = false; phase = 'idle'; if (ready) player.stopVideo(); fill(0) }
+function tick(){
+  if (!ready || over() || (phase !== 'load' && phase !== 'play')) return;
+  const state = player.getPlayerState();
+  if (phase === 'load' && state !== 1 && state !== 3 && performance.now() - loadedAt > 4000) $('note').textContent = TAP;
+  if (state !== 1) return;
+  if ($('note').textContent === TAP) $('note').textContent = '';
+  const t = player.getCurrentTime() || 0, a = startOf(song());
+  if (phase === 'load') {
+    if (!corrected && Math.abs(t - a) > .35) { corrected = true; player.seekTo(a, true); return }
+    if (t < a - 1 || t > a + 3) return;
+    phase = 'play';
+  }
+  const left = LEN - (t - a);
+  fill(1 - left / LEN);
+  if (left < 1.2) player.setVolume(Math.round(100 * Math.max(.05, left / 1.2)));
+  if (left <= 0) { phase = 'idle'; player.pauseVideo(); player.setVolume(100) }
+}
+setInterval(() => { sand(); tick() }, 80);
+window.onYouTubeIframeAPIReady = () => {
+  player = new YT.Player('player', {
+    host: 'https://www.youtube-nocookie.com', width: '100%', height: '100%',
+    playerVars: {playsinline: 1, rel: 0, controls: 0, disablekb: 1, iv_load_policy: 3, origin: location.origin},
+    events: {
+      onReady(){
+        ready = true;
+        if (over() || !g.open) return;
+        if (wanted) playChorus(); else player.cueVideoById({videoId: song().id, startSeconds: startOf(song())}); // after a page reload
+      },
+      onStateChange(e){ if (e.data === 1 && phase === 'idle' && g.open) { corrected = false; phase = 'load' } }, // play button in the player
+      onError(e){ phase = 'idle'; $('note').textContent = 'YouTube не показал это видео (ошибка ' + e.data + '). Квиз работает дальше.' },
+    },
+  });
+};
+draw();
+if (location.protocol === 'file:') $('note').textContent = 'Чтобы играл припев, откройте квиз через файл «Start.command».';
+else {
+  const s = document.createElement('script');
+  s.src = 'https://www.youtube.com/iframe_api';
+  s.onerror = () => $('note').textContent = 'Плеер YouTube не загрузился. Проверьте интернет.';
+  document.head.append(s);
+}
+}
+</script>
+</body>
+</html>
