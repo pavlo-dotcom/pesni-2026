@@ -6,9 +6,9 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Праздничные припевы. Рождество 2026</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="32 песни, по 15 секунд каждого припева.">
+<meta name="description" content="64 песни, по 15 секунд каждого припева.">
 <meta property="og:title" content="Праздничные припевы. Рождество 2026">
-<meta property="og:description" content="32 песни, по 15 секунд каждого припева.">
+<meta property="og:description" content="64 песни, по 15 секунд каждого припева.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,6 +75,7 @@ li.on .n{background:#fff;color:var(--red)}
   <h1>Праздничные припевы</h1>
   <nav>
     <a href="quiz.html">Квиз по эмодзи</a>
+    <a href="seconds.html">Квиз «2 секунды»</a>
     <button id="guess" aria-pressed="false">Угадай мелодию</button>
     <button id="shuffle" aria-pressed="false">Перемешать</button>
   </nav>
@@ -103,6 +104,7 @@ li.on .n{background:#fff;color:var(--red)}
   <section class="songs" aria-label="Список песен"><ol id="list"></ol></section>
 </main>
 <script src="songs.js?v=3"></script>
+<script src="songs2.js?v=1"></script>
 <script src="xmas.js?v=3"></script>
 <script>
 {
@@ -137,7 +139,7 @@ function drawList(){
     li.append(b);
     return li;
   });
-  if (!shuffled) { items.splice(SONGS.findIndex(s => s.extra), 0, heading('Новые песни')); items.unshift(heading('Первые 20 песен')) }
+  if (!shuffled) { items.splice(SONGS.findIndex(s => s.sec), 0, heading('Песни квиза «2 секунды»')); items.splice(SONGS.findIndex(s => s.extra), 0, heading('Новые песни')); items.unshift(heading('Первые 20 песен')) }
   $('list').replaceChildren(...items);
   XMAS.garland($('garland'), order.map((k, i) => i === pos ? 'now' : heard.has(SONGS[k].id) ? 'past' : ''));
 }
@@ -243,7 +245,7 @@ addEventListener('keydown', e => {
 function fail(text){ $('status').textContent = text }
 window.onYouTubeIframeAPIReady = () => {
   player = new YT.Player('player', {
-    host: 'https://www.youtube-nocookie.com', width: '100%', height: '100%', videoId: SONGS[order[0]].id,
+    host: 'https://www.youtube.com', width: '100%', height: '100%', videoId: SONGS[order[0]].id,
     playerVars: {playsinline: 1, rel: 0, controls: 0, disablekb: 1, iv_load_policy: 3, start: Math.floor(startOf(song())), origin: location.origin},
     events: {
       onReady(){ ready = true; draw() },
